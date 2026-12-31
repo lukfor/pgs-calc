@@ -166,8 +166,12 @@ public class MergedRiskScoreCollection implements IRiskScoreCollection {
 					index++;
 					continue;
 				}
-				Double weight = reader.getDouble(column);
-				variant.add(index, weight.floatValue());
+				float weight = ((Double) reader.getDouble(column)).floatValue();
+				// key ignores allele order: align weight if an earlier row had swapped alleles
+				if (!variant.effectAllele.equals(effectAllele)) {
+					weight = -weight;
+				}
+				variant.add(index, weight);
 				index++;
 			}
 
